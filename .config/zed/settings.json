@@ -19,6 +19,11 @@
     "anthropic_retention": false
   },
   "vim_mode": true,
+  "terminal": {
+    "shell": {
+      "program": "/home/jluttine/.nix-profile/bin/bash"
+    }
+  },
   "base_keymap": "Zed",
   "ui_font_size": 16,
   "buffer_font_size": 15,
