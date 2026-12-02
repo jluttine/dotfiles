@@ -40,6 +40,7 @@
     # '')
 
     vim
+    bat
     coreutils
     findutils
     diffutils
@@ -54,6 +55,8 @@
     tree
     xxd
     hexdump
+    cmake
+    libtool
     sqlite
     shellcheck
     binutils
@@ -76,6 +79,7 @@
     openssh
     # emacs-pgtk is the Wayland-native Emacs
     emacs-pgtk
+    zed-editor
     python3
     chromium
 
