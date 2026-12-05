@@ -211,7 +211,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "emacs", "gtk3", "gtk4", "qt", "umbriel" ]
-    community_ids = [ "chromium-based", "pywalfox", "neovim", "thunderbird" ]
+    community_ids = [ "chromium-based", "pywalfox", "neovim", "zed", "thunderbird" ]
 
 [wallpaper]
 enabled = false

@@ -232,8 +232,8 @@ options = "caps:escape"
 "Mod+Shift+L" = "window-move-right"
 
 # Window state and layout
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+Shift+Tab" = { action = "window-toggle-floating", repeat = false }
+"Mod+Tab" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
@@ -309,6 +309,9 @@ bottom = 0
 # "edges" fills the usable area without struts, gaps, or borders. The
 # window-toggle-maximize action is unaffected.
 # client_maximize = "column"
+
+[layout.master]
+new_on_top = true
 
 [layout.stacking]
 # drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
@@ -401,6 +404,28 @@ border_color_outer = "#e6b450"  # ayu primary
 
 [[layer_rule]]
 match.namespace = "^noctalia-panel$"
+
+# The first workspace is for messaging apps
+[[workspace]]
+index = 1
+layout.mode = "master"
+layout.tabs.default_display = "tabbed"
+[[window_rule]]
+match.app_id = "^thunderbird$"
+default_workspace = "1"
+[[window_rule]]
+match.app_id = "^signal$"
+default_workspace = "1"
+[[window_rule]]
+match.app_id = "^org.telegram.desktop$"
+default_workspace = "1"
+[[window_rule]]
+match.app_id = "^io.github.tobagin.karere$"
+default_workspace = "1"
+[[window_rule]]
+match.app_id = "^slacky$"
+default_workspace = "1"
+
 # This feature is upcoming, not yet in NixOS.
 #dim_behind = 0.5
 
