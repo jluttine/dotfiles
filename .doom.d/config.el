@@ -123,3 +123,35 @@
       (string-inflection-all-cycle)
       (setq evil-repeat-info '([?g ?~])))
     (define-key evil-normal-state-map (kbd "g~") 'evil-operator-string-inflection)))
+
+;;(defun my/flycheck-fix-on-save ()
+;;  (message "Running flycheck fix hook in %s (flycheck-mode: %s)"
+;;           (buffer-name) (bound-and-true-p flycheck-mode))
+;;  (when (bound-and-true-p flycheck-mode)
+;;     (flycheck-fix-all-errors)))
+
+;;(add-hook 'before-save-hook #'my/flycheck-fix-on-save -10)
+
+
+(after! flycheck
+  (defvar-local my/flycheck-fix-pending nil)
+
+  (defun my/flycheck-trigger-fix-on-save ()
+    (when (bound-and-true-p flycheck-mode)
+      (setq my/flycheck-fix-pending t)
+      (flycheck-buffer)))
+
+  (defun my/flycheck-apply-fixes-after-check ()
+    (when my/flycheck-fix-pending
+      (setq my/flycheck-fix-pending nil)
+      (ignore-errors
+        (flycheck-fix-all-errors))
+      ;; Re-save silently if applying fixes modified the buffer
+      (when (buffer-modified-p)
+        (let ((before-save-hook (remq #'my/flycheck-trigger-fix-on-save before-save-hook)))
+          (save-buffer)))))
+
+  (add-hook 'before-save-hook #'my/flycheck-trigger-fix-on-save)
+  (add-hook 'flycheck-after-syntax-check-hook #'my/flycheck-apply-fixes-after-check))
+
+(global-goto-address-mode +1)
