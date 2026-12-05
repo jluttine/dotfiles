@@ -4,4 +4,30 @@
   home.packages = with pkgs; [
     slacky
   ];
+  programs.gpg = {
+    enable = true;
+  };
+  services.gpg-agent = {
+    enable = true;
+    enableBashIntegration = true;
+    pinentry = {
+      package = pkgs.pinentry-qt;
+      program = "pinentry-qt";
+    };
+    extraConfig = ''
+      allow-preset-passphrase
+    '';
+  };
+  xdg.autostart = {
+    enable = true;
+    readOnly = true;
+    entries = [
+      "${pkgs.networkmanagerapplet}/share/applications/nm-applet.desktop"
+      "${pkgs.thunderbird}/share/applications/thunderbird.desktop"
+      "${pkgs.telegram-desktop}/share/applications/org.telegram.desktop.desktop"
+      "${pkgs.karere}/share/applications/io.github.tobagin.karere.desktop"
+      "${pkgs.signal-desktop}/share/applications/signal.desktop"
+      "${pkgs.slacky}/share/applications/slacky.desktop"
+    ];
+  };
 }
