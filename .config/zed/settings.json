@@ -7,7 +7,32 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "disable_ai": true,
+  "agent": {
+    "sandbox_permissions": {
+      "allow_unsandboxed": false
+    },
+    "tool_permissions": {
+      "tools": {
+        "fetch": {
+          "default": "allow"
+        },
+        "terminal": {
+          "default": "allow"
+        },
+        "create_directory": {
+          "default": "allow"
+        }
+      }
+    },
+    "default_model": {
+      "provider": "opencode",
+      "model": "go/claude-haiku-5-5",
+      "enable_thinking": true,
+      "effort": "high"
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
   "icon_theme": {
     "mode": "system",
     "light": "Zed (Default)",
@@ -23,6 +48,10 @@
     "shell": {
       "program": "/home/jluttine/.nix-profile/bin/bash"
     }
+  },
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 300
   },
   "base_keymap": "Zed",
   "ui_font_size": 16,
