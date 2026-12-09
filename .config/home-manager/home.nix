@@ -79,7 +79,10 @@
     openssh
     # emacs-pgtk is the Wayland-native Emacs
     emacs-pgtk
+
     zed-editor
+    xdg-utils
+
     python3
     chromium
 
