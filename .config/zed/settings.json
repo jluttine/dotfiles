@@ -7,6 +7,11 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "language_models": {
+    "opencode": {
+      "show_zen_models": false
+    }
+  },
   "agent": {
     "sandbox_permissions": {
       "allow_unsandboxed": false,
