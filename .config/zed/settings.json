@@ -16,6 +16,9 @@
     },
     "tool_permissions": {
       "tools": {
+        "skill": {
+          "default": "allow"
+        },
         "fetch": {
           "default": "allow"
         },
