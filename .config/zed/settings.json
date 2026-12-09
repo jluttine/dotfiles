@@ -9,7 +9,10 @@
 {
   "agent": {
     "sandbox_permissions": {
-      "allow_unsandboxed": false
+      "allow_unsandboxed": false,
+      "write_paths": [
+        "/home/jluttine/.ssh/agent/sandbox.sock"
+      ]
     },
     "tool_permissions": {
       "tools": {
