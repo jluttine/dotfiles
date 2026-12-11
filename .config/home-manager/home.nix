@@ -104,6 +104,7 @@
     coreutils
     findutils
     diffutils
+    lsof
     gnutar
     xz
     bzip2
