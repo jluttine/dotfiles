@@ -15,6 +15,24 @@
       ];
     };
   };
+  xdg.mimeApps = rec {
+    enable = true;
+    defaultApplications = {
+      "x-scheme-handler/http" = "chromium-browser.desktop";
+      "x-scheme-handler/https" = "chromium-browser.desktop";
+      "x-scheme-handler/chrome" = "chromium-browser.desktop";
+      "text/html" = "chromium-browser.desktop";
+      "application/x-extension-htm" = "chromium-browser.desktop";
+      "application/x-extension-html" = "chromium-browser.desktop";
+      "application/x-extension-shtml" = "chromium-browser.desktop";
+      "application/xhtml+xml" = "chromium-browser.desktop";
+      "application/x-extension-xhtml" = "chromium-browser.desktop";
+      "application/x-extension-xht" = "chromium-browser.desktop";
+      "image/jpeg" = "swayimg.desktop";
+      "x-scheme-handler/opencode" = "ai.opencode.desktop.desktop";
+    };
+    associations.added = defaultApplications;
+  };
   programs.bash = {
     bashrcExtra = ''
       # One agent per sandbox run. It dies with the sandbox, so no cleanup is needed.
