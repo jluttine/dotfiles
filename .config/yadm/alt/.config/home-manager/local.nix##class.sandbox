@@ -37,7 +37,7 @@
     bashrcExtra = ''
       # One agent per sandbox run. It dies with the sandbox, so no cleanup is needed.
       if [ -z "$SSH_AUTH_SOCK" ]; then
-        eval "$(ssh-agent -s -a "$HOME/.ssh/agent/sandbox.sock")" > /dev/null
+        eval "$(ssh-agent -s -a "$XDG_RUNTIME_DIR/sandbox.sock")" > /dev/null
       fi
       ssh-add ~/.ssh/id_pijul
     '';
