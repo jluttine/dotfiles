@@ -6,6 +6,15 @@
     opencode
     opencode-desktop
   ];
+  programs.zed-editor.userSettings = {
+    disable_ai = false;
+    sandbox_permissions = {
+      allow_unsandboxed = true;
+      write_paths = [
+        "/home/jluttine/.npm"
+      ];
+    };
+  };
   programs.bash = {
     bashrcExtra = ''
       # One agent per sandbox run. It dies with the sandbox, so no cleanup is needed.

@@ -1,14 +1,74 @@
 { config, pkgs, lib, ... }:
 
 {
-  imports = (
-    lib.optional (builtins.pathExists ./local.nix) ./local.nix
-  );
+  imports = lib.optional (builtins.pathExists ./local.nix) ./local.nix;
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "jluttine";
   home.homeDirectory = "/home/jluttine";
+
+  programs.zed-editor = {
+    enable = true;
+    # https://github.com/zed-industries/extensions/tree/main/extensions 
+    extensions = [];
+    # Language servers etc
+    extraPackages = [];
+    mutableUserDebug = true;
+    mutableUserKeymaps = true;
+    mutableUserSettings = false;
+    mutableUserTasks = true;
+    userSettings = {
+      disable_ai = lib.mkDefault true;
+      agent = {
+        default_model = {
+          effort = "high";
+          enable_thinking = true;
+          model = "go/claude-haiku-5-5";
+          provider = "opencode";
+        };
+        favorite_models = [ ];
+        model_parameters = [ ];
+        sandbox_permissions = {
+          allow_unsandboxed = lib.mkDefault false;
+        };
+        tool_permissions = {
+          tools = {
+            create_directory = { default = "allow"; };
+            fetch = { default = "allow"; };
+            terminal = { default = "allow"; };
+          };
+        };
+      };
+      base_keymap = "Zed";
+      buffer_font_size = 15;
+      cli_default_open_behavior = "existing_window";
+      icon_theme = {
+        dark = "Zed (Default)";
+        light = "Zed (Default)";
+        mode = "system";
+      };
+      telemetry = {
+        anthropic_retention = false;
+        diagnostics = true;
+        metrics = false;
+      };
+      terminal = {
+        shell = { program = "/home/jluttine/.nix-profile/bin/bash"; };
+      };
+      theme = {
+        dark = "Noctalia Dark";
+        light = "Noctalia Light";
+        mode = "system";
+      };
+      ui_font_size = 16;
+      vim_mode = true;
+      which_key = {
+        delay_ms = 300;
+        enabled = true;
+      };
+    };
+  };
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -90,7 +150,7 @@
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
-  home.file = {
+  #home.file = {
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
     # # the Nix store. Activating the configuration will then make '~/.screenrc' a
     # # symlink to the Nix store copy.
@@ -101,7 +161,7 @@
     #   org.gradle.console=verbose
     #   org.gradle.daemon.idletimeout=3600000
     # '';
-  };
+  #};
 
   # Home Manager can also manage your environment variables through
   # 'home.sessionVariables'. These will be explicitly sourced when using a
