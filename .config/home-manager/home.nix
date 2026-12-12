@@ -124,7 +124,7 @@
     gnugrep
     gnused
     gawk
-    git
+    gitFull
     pijul
     yadm
     gnupg
