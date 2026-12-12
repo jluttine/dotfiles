@@ -6,9 +6,6 @@
   ];
   programs.zed-editor.userSettings = {
     disable_ai = true;
-    sandbox_permissions = {
-      allow_unsandboxed = false;
-    };
   };
   programs.gpg = {
     enable = true;
