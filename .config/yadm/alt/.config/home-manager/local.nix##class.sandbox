@@ -6,16 +6,35 @@
     opencode
     opencode-desktop
   ];
-  programs.zed-editor.userSettings = {
-    disable_ai = false;
-    agent = {
-      sandbox_permissions = {
-        # Pijul uses SSH_AUTH_SOCK which requires unsandboxing
-        allow_unsandboxed = true;
-        write_paths = [
-          "/home/jluttine/.npm"
-        ];
+  programs.zed-editor = {
+    extensions = [
+      "nix"
+    ];
+    extraPackages = with pkgs; [
+      nixd
+    ];
+    userSettings = {
+      disable_ai = false;
+      agent = {
+        sandbox_permissions = {
+          # Pijul uses SSH_AUTH_SOCK which requires unsandboxing
+          allow_unsandboxed = true;
+          write_paths = [
+            "/home/jluttine/.npm"
+          ];
+        };
       };
+      languages = {
+        Nix = {
+          language_servers = [ "nixd" "!nil" ];
+        };
+      };
+      lsp = {
+        nixd = {
+          binary.path = lib.getExe pkgs.nixd;
+        };
+      };
+      diagnostics.inline.enabled = true;
     };
   };
   xdg.mimeApps = rec {
