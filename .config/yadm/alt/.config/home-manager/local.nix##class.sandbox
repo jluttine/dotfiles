@@ -8,11 +8,14 @@
   ];
   programs.zed-editor.userSettings = {
     disable_ai = false;
-    sandbox_permissions = {
-      allow_unsandboxed = true;
-      write_paths = [
-        "/home/jluttine/.npm"
-      ];
+    agent = {
+      sandbox_permissions = {
+        # Pijul uses SSH_AUTH_SOCK which requires unsandboxing
+        allow_unsandboxed = true;
+        write_paths = [
+          "/home/jluttine/.npm"
+        ];
+      };
     };
   };
   xdg.mimeApps = rec {
