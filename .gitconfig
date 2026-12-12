@@ -27,7 +27,7 @@
 [gpg]
 	program = gpg
 [credential]
-	helper = /run/current-system/sw/bin/git-credential-libsecret
+	helper = libsecret
 [pull]
 	rebase = true
 [safe]
