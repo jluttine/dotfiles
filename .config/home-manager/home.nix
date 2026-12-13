@@ -46,6 +46,16 @@
       # 1. run arbitary executables using my user privileges
       # 2. download arbitrary files
       # 3. install arbitray packages using NPM
+      #
+      # Restricting everything can make extensions non-functional, so consider
+      # granting capabilities that provide the minimum required set.
+      #
+      # Also, install any needed binaries yourself, don't let the extensions
+      # install them.
+      #
+      # The extensions are pretty safe themselves because they are WebAssembly
+      # and run inside a Wasmtime runtime. They cannot directly touch the
+      # filesystem, network or OS processes.
       granted_extension_capabilites = [ ];
       base_keymap = "Zed";
       buffer_font_size = 15;
