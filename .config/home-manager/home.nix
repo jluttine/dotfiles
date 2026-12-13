@@ -40,6 +40,13 @@
           };
         };
       };
+      # By default, don't grant any permissions to extensions. Otherwise, they
+      # could:
+      #
+      # 1. run arbitary executables using my user privileges
+      # 2. download arbitrary files
+      # 3. install arbitray packages using NPM
+      granted_extension_capabilites = [ ];
       base_keymap = "Zed";
       buffer_font_size = 15;
       cli_default_open_behavior = "existing_window";
