@@ -7,9 +7,6 @@
   programs.zed-editor.userSettings = {
     disable_ai = true;
   };
-  programs.gpg = {
-    enable = true;
-  };
   services.gpg-agent = {
     enable = true;
     enableBashIntegration = true;

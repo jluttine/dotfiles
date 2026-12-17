@@ -8,6 +8,10 @@
   home.username = "jluttine";
   home.homeDirectory = "/home/jluttine";
 
+  programs.gpg = {
+    enable = true;
+  };
+
   programs.zed-editor = {
     enable = true;
     # https://github.com/zed-industries/extensions/tree/main/extensions 
