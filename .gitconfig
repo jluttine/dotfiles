@@ -27,6 +27,7 @@
 [gpg]
 	program = gpg
 [credential]
+	helper =
 	helper = libsecret
 [pull]
 	rebase = true
