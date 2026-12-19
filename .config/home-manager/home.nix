@@ -3,6 +3,16 @@
 {
   imports = lib.optional (builtins.pathExists ./local.nix) ./local.nix;
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      gitPortal = prev.gitFull.overrideAttrs (old: {
+        patches = (old.patches or []) ++ [
+          ./git-credential-libsecret-portal.patch
+        ];
+      });
+    })
+  ];
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "jluttine";
@@ -145,7 +155,8 @@
     gnugrep
     gnused
     gawk
-    gitFull
+    #gitFull
+    gitPortal
     pijul
     yadm
     gnupg
