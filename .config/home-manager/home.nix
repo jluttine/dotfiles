@@ -22,6 +22,42 @@
     enable = true;
   };
 
+  programs.alacritty = {
+    enable = true;
+    settings = {
+      general = {
+        import = ["~/.config/alacritty/themes/noctalia.toml"];
+      };
+      font = {
+        size = 12;
+        bold = {
+          family = "JetBrainsMono Nerd Font Mono";
+          style = "Bold";
+        };
+        italic = {
+          family = "JetBrainsMono Nerd Font Mono";
+          style = "Italic";
+        };
+        normal = {
+          family = "JetBrainsMono Nerd Font Mono";
+          style = "Regular";
+        };
+      };
+      keyboard.bindings = [
+        {
+          action = "SpawnNewInstance";
+          key = "N";
+          mods = "Control";
+        }
+        {
+          action = "ToggleViMode";
+          key = "V";
+          mods = "Control";
+        }
+      ];
+    };
+  };
+
   programs.zed-editor = {
     enable = true;
     # https://github.com/zed-industries/extensions/tree/main/extensions 
