@@ -18,6 +18,13 @@
   home.username = "jluttine";
   home.homeDirectory = "/home/jluttine";
 
+  home.activation = {
+    blockZedInstall = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p $HOME/.local/share/zed/{node,languages}
+      chmod 440 $HOME/.local/share/zed/{node,languages}
+    '';
+  };
+
   programs.gpg = {
     enable = true;
   };
