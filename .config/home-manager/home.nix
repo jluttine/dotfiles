@@ -81,8 +81,10 @@
         default_model = {
           effort = "high";
           enable_thinking = true;
-          model = "go/claude-haiku-5-5";
-          provider = "opencode";
+          model = "gpt-6-luna";
+          provider = "openai";
+          #model = "go/claude-haiku-5-5";
+          #provider = "opencode";
         };
         favorite_models = [ ];
         model_parameters = [ ];
