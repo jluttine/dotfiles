@@ -6,6 +6,12 @@
     opencode
     opencode-desktop
   ];
+  programs.bash = {
+    # PS1 inside sandbox
+    initExtra = ''
+      PS1='\[\e[33m\](sandbox) \w > \[\e[0m\]'
+    '';
+  };
   programs.zed-editor = {
     extensions = [
       "nix"
