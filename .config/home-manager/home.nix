@@ -82,7 +82,7 @@
           effort = "high";
           enable_thinking = true;
           model = "gpt-6-luna";
-          provider = "openai";
+          provider = "zed.dev";
           #model = "go/claude-haiku-5-5";
           #provider = "opencode";
         };
