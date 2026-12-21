@@ -181,6 +181,7 @@
     findutils
     diffutils
     lsof
+    htop
     gnutar
     xz
     bzip2
@@ -202,6 +203,9 @@
     gawk
     #gitFull
     gitPortal
+    gh
+    nixfmt
+    nixpkgs-review
     pijul
     yadm
     gnupg
