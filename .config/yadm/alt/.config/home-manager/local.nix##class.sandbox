@@ -18,6 +18,10 @@
     ];
     extraPackages = with pkgs; [
       nixd
+      vtsls
+      tailwindcss-language-server
+      #vscode-langservers-extracted
+      package-version-server
     ];
     userSettings = {
       disable_ai = false;
@@ -36,8 +40,17 @@
         };
       };
       lsp = {
-        nixd = {
-          binary.path = lib.getExe pkgs.nixd;
+        eslint = {
+          binary = {
+            path = "${pkgs.vscode-langservers-extracted}/bin/vscode-eslint-language-server";
+            arguments = [ "--stdio" ];
+          };
+        };
+        json-language-server = {
+          binary = {
+            path = "${pkgs.vscode-langservers-extracted}/bin/vscode-json-language-server";
+            arguments = [ "--stdio" ];
+          };
         };
       };
       diagnostics.inline.enabled = true;
