@@ -67,6 +67,15 @@
 
   programs.zed-editor = {
     enable = true;
+    # Simple wrapping to use --foreground by default
+    package = pkgs.symlinkJoin {
+      name = "zed-editor-foreground";
+      paths = [ pkgs.zed-editor ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/zeditor --add-flags "--foreground"
+      '';
+    };
     # https://github.com/zed-industries/extensions/tree/main/extensions 
     extensions = [];
     # Language servers etc
