@@ -33,7 +33,13 @@
             "/home/jluttine/.npm"
           ];
         };
+        tool_permissions = {
+          # We are already inside a sandbox, so let AI operate without needing
+          # constant permission confirmations from the user
+          default = "allow";
+        };
       };
+
       languages = {
         Nix = {
           language_servers = [ "nixd" "!nil" ];

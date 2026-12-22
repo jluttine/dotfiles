@@ -6,6 +6,13 @@
   ];
   programs.zed-editor.userSettings = {
     disable_ai = true;
+    agent = {
+      tool_permissions = {
+	# Prefer running AI agents inside sandboxes anyway. But in case they
+	# are run without a sandbox, at least confirm tool usage
+        default = "confirm";
+      };
+    };
   };
   services.gpg-agent = {
     enable = true;

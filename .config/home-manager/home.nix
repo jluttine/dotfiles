@@ -92,20 +92,20 @@
           enable_thinking = true;
           model = "gpt-6-luna";
           provider = "zed.dev";
-          #model = "go/claude-haiku-5-5";
-          #provider = "opencode";
         };
-        favorite_models = [ ];
+        favorite_models = [
+          {
+            model = "go/claude-haiku-5-5";
+            provider = "opencode";
+          }
+          {
+            model = "gpt-6-luna";
+            provider = "zed.dev";
+          }
+        ];
         model_parameters = [ ];
         sandbox_permissions = {
           allow_unsandboxed = lib.mkDefault false;
-        };
-        tool_permissions = {
-          tools = {
-            create_directory = { default = "allow"; };
-            fetch = { default = "allow"; };
-            terminal = { default = "allow"; };
-          };
         };
       };
       # By default, don't grant any permissions to extensions. Otherwise, they
