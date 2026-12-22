@@ -213,6 +213,7 @@
     #gitFull
     gitPortal
     gh
+    openspec
     nixfmt
     nixpkgs-review
     pijul
