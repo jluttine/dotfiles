@@ -20,8 +20,8 @@
       nixd
       vtsls
       tailwindcss-language-server
-      #vscode-langservers-extracted
       package-version-server
+      yaml-language-server
     ];
     userSettings = {
       disable_ai = false;
@@ -55,6 +55,18 @@
         json-language-server = {
           binary = {
             path = "${pkgs.vscode-langservers-extracted}/bin/vscode-json-language-server";
+            arguments = [ "--stdio" ];
+          };
+        };
+        vscode-css-language-server = {
+          binary = {
+            path = "${pkgs.vscode-langservers-extracted}/bin/vscode-css-language-server";
+            arguments = [ "--stdio" ];
+          };
+        };
+        vscode-html-language-server = {
+          binary = {
+            path = "${pkgs.vscode-langservers-extracted}/bin/vscode-html-language-server";
             arguments = [ "--stdio" ];
           };
         };
