@@ -88,10 +88,10 @@
       disable_ai = lib.mkDefault true;
       agent = {
         default_model = {
-          effort = "high";
+          effort = "medium";
           enable_thinking = true;
-          model = "gpt-6-luna";
-          provider = "zed.dev";
+          model = "go/claude-haiku-5-5";
+          provider = "opencode";
         };
         favorite_models = [
           {
